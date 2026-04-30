@@ -1,13 +1,13 @@
-package structure.implementations;
+package structure.implementations.fixed;
 
 import structure.definition.StackTDA;
  // funciona bajo el principio LIFO (Last In, First Out - Último en entrar, Primero en salir),
  // donde todas las inserciones y eliminaciones se realizan por un solo extremo denominado "tope" o "cabeza".
-public class Stack implements StackTDA {
+public class StaticStack implements StackTDA {
     int headIndex = 0;
     int[] stack;
 
-     public Stack() {
+     public StaticStack() {
          this.stack = new int[1000];
      }
 

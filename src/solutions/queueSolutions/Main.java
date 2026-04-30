@@ -1,12 +1,16 @@
 package solutions.queueSolutions;
 
 
-import structure.implementations.Queue;
+import structure.definition.QueueTDA;
+import structure.implementations.dynamic.DynamicQueue;
+import structure.implementations.fixed.StaticQueue;
 import structure.utils.QueueUtils;
 
 public class Main {
     public static void main(String[] args) {
         queue_exercise_21();
+
+
         queue_exercise_22();
     }
 
@@ -14,8 +18,8 @@ public class Main {
     // 1 2 3 4 5
     // 2 3 4 5 1
     static public void queue_exercise_21() {
-        Queue queue = new Queue();
-        Queue auxQueue = new Queue();
+        QueueTDA queue = new DynamicQueue();
+        QueueTDA auxQueue = new DynamicQueue();
         QueueUtils.cargar_cola(queue, 5);
         QueueUtils.print(queue);
 
@@ -35,9 +39,9 @@ public class Main {
 
     // dada dos colas, crear una nueva intercalando sus valores
     static public void queue_exercise_22() {
-        Queue queue1 = new Queue();
-        Queue queue2 = new Queue();
-        Queue newQueue = new Queue();
+        QueueTDA queue1 = new StaticQueue();
+        QueueTDA queue2 = new StaticQueue();
+        QueueTDA newQueue = new StaticQueue();
 
         QueueUtils.cargar_cola(queue1, 5);
         QueueUtils.cargar_cola(queue2, 10);

@@ -1,8 +1,8 @@
-package structure.implementations;
+package structure.implementations.fixed;
 
 import structure.definition.PriorityQueueTDA;
 
-public class PriorityQueue implements PriorityQueueTDA {
+public class StaticPriorityQueue implements PriorityQueueTDA {
 
     private static final int INITIAL_CAPACITY = 1000;
 
@@ -10,7 +10,7 @@ public class PriorityQueue implements PriorityQueueTDA {
     private int[] priorities;
     private int size;
 
-    public PriorityQueue() {
+    public StaticPriorityQueue() {
         this.values = new int[INITIAL_CAPACITY];
         this.priorities = new int[INITIAL_CAPACITY];
         this.size = 0;

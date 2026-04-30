@@ -1,6 +1,8 @@
 package solutions.stackSolutions;
 
-import structure.implementations.Stack;
+import structure.definition.StackTDA;
+import structure.implementations.dynamic.DynamicStack;
+import structure.implementations.fixed.StaticStack;
 import structure.utils.StackUtils;
 
 
@@ -12,12 +14,12 @@ public class Main {
 
     static public void stack_exercise_11(){
         System.out.println("stack_exercise_11");
-        Stack stack = new Stack();
+        StaticStack stack = new StaticStack();
 
         for(int i = 0; i<10; i++){
             stack.add(i);
         }
-        Stack copy = StackUtils.copy(stack);
+        StackTDA copy = StackUtils.copy(stack);
 
         StackUtils.print(copy);
     }
@@ -25,22 +27,22 @@ public class Main {
     /// crear dos pilas dada y modo, elimminar de modo los items que estan en dada
     /// COMPLEJIDAD N*M
     static public void stack_exercise_11_real(){
-        Stack modo = new Stack();
-        Stack dada = new Stack();
-        StackUtils.cargar_pila(modo, 10);
-        StackUtils.cargar_pila(dada, 10);
+        StackTDA modo = new DynamicStack();
+        StackTDA dada = new DynamicStack();
+        StackUtils.cargar_pila(modo, 3);
+        StackUtils.cargar_pila(dada, 3);
 
 
         StackUtils.print(modo);
         System.out.println();
         StackUtils.print(dada);
 
-        Stack aux = new Stack();
+        StaticStack aux = new StaticStack();
 
         while(!modo.isEmpty()){
             int value = modo.getElement();
             boolean isInQueue = false;
-            Stack temp = StackUtils.copy(dada);
+            StackTDA temp = StackUtils.copy(dada);
             while(!temp.isEmpty()){
                 if(temp.getElement() == value){
                     System.out.println("esta en ambos " + temp.getElement());
@@ -65,15 +67,15 @@ public class Main {
 
     static public void stack_exercise_12(){
         System.out.println("stack_exercise_12");
-        Stack valor = new Stack();
-        Stack dada = new Stack();
-        Stack impar = new Stack();
-        Stack par = new Stack();
+        StackTDA valor = new StaticStack();
+        StackTDA dada = new StaticStack();
+        StackTDA impar = new StaticStack();
+        StackTDA par = new StaticStack();
 
         StackUtils.cargar_pila(dada, 9);
         StackUtils.cargar_pila(valor, 10);
 
-        Stack aux = StackUtils.copy(dada);
+        StackTDA aux = StackUtils.copy(dada);
 
         int contador = 0;
 
@@ -96,10 +98,11 @@ public class Main {
     // crear pila dada
     // pasar el primer elemnto de la pila dada a su ultima posición dejando el resto en su posición natural
     static public void stack_exercise_13(){
-        Stack dada = new Stack();
-        Stack aux = new Stack();
+        StackTDA dada = new DynamicStack();
+        StackTDA aux = new DynamicStack();
 
         StackUtils.cargar_pila(dada, 5);
+        StackUtils.print(dada);
 
         int firstValue = dada.getElement();
 
@@ -118,7 +121,6 @@ public class Main {
         }
 
         StackUtils.print(dada);
-
     }
 
 }

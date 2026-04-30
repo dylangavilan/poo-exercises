@@ -1,9 +1,7 @@
 package solutions.priorityQueueSolutions;
 
-import structure.implementations.PriorityQueue;
-import structure.implementations.Queue;
+import structure.implementations.fixed.StaticPriorityQueue;
 import structure.utils.PriorityQueueUtils;
-import structure.utils.QueueUtils;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,12 +12,12 @@ public class Main {
     // eliminar de la cola un elemento con una prioridad especifica
 
     static void exercise_31(){
-        PriorityQueue queue = new PriorityQueue();
+        StaticPriorityQueue queue = new StaticPriorityQueue();
         PriorityQueueUtils.cargar_cola(queue, 10);
         PriorityQueueUtils.print(queue);
         int priorityToRemove = 4;
 
-        PriorityQueue aux = new PriorityQueue();
+        StaticPriorityQueue aux = new StaticPriorityQueue();
 
         while(!queue.isEmpty()){
             int priority = queue.getPriority();
@@ -32,16 +30,20 @@ public class Main {
 
         PriorityQueueUtils.print(aux);
     }
+
     // dada una cola con prioridades, armar una nueva cola por cada prioridad
     static void exercise_32(){
-        PriorityQueue queue = new PriorityQueue();
+        StaticPriorityQueue queue = new StaticPriorityQueue();
         PriorityQueueUtils.cargar_cola(queue, 2);
-        PriorityQueue priorities = new PriorityQueue();
-        PriorityQueue copyQueue = PriorityQueueUtils.copy(queue);
+        StaticPriorityQueue priorities = new StaticPriorityQueue();
+        StaticPriorityQueue copyQueue = PriorityQueueUtils.copy(queue);
         int index = 0;
+
+        //  (1,2) (1,2) (1,3,)
+        // (indice,2),(indice,3) priorities
         while(!copyQueue.isEmpty()){
             int priority = copyQueue.getPriority();
-            PriorityQueue copyPriorities = PriorityQueueUtils.copy(priorities);
+            StaticPriorityQueue copyPriorities = PriorityQueueUtils.copy(priorities);
             boolean isInQueue = false;
 
             while(!copyPriorities.isEmpty()){
@@ -57,16 +59,18 @@ public class Main {
             copyQueue.remove();
         }
 
-        PriorityQueue[] aux = new PriorityQueue[index];
+        StaticPriorityQueue[] aux = new StaticPriorityQueue[index];
 
         for(int i=0; i<index; i++){
-            aux[i] = new PriorityQueue();
+            aux[i] = new StaticPriorityQueue();
         }
 
-        while(!queue.isEmpty()){
+        while(!queue.isEmpty()){ //O(N2*M)
             int priority = queue.getPriority();
 
-            PriorityQueue copyPriorities = PriorityQueueUtils.copy(priorities);
+            StaticPriorityQueue copyPriorities = PriorityQueueUtils.copy(priorities);
+            // (indice,2),(indice,3) priorities
+
             while(!copyPriorities.isEmpty()){
                 int priorityCopy = copyPriorities.getPriority();
                 int positionInCopy = copyPriorities.getElement();
@@ -77,15 +81,6 @@ public class Main {
                 copyPriorities.remove();
             }
             queue.remove();
-        }
-//
-        for(int i=0; i<index; i++){
-            PriorityQueueUtils.print(aux[i]);
-            System.out.println();
-            System.out.println();
-
-            System.out.println();
-
         }
     }
 

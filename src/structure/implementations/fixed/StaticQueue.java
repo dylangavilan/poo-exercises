@@ -1,14 +1,14 @@
-package structure.implementations;
+package structure.implementations.fixed;
 
 import structure.definition.QueueTDA;
 
-public class Queue implements QueueTDA {
+public class StaticQueue implements QueueTDA {
     private int[] queue;
     private int head; // próximo a salir
     private int tail; // próximo a insertar
     private int size; // cantidad actual de elementos
 
-    public Queue() {
+    public StaticQueue() {
         this.queue = new int[1000];
         this.head = 0;
         this.tail = 0;

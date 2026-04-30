@@ -1,10 +1,11 @@
-package structure.implementations;
+package structure.implementations.fixed;
 
 import structure.definition.LinkedListTDA;
+import structure.implementations.Node;
 
-public class LinkedList implements LinkedListTDA {
+public class StaticLinkedList implements LinkedListTDA {
     Node head;
-    public LinkedList(int nodeValue) {
+    public StaticLinkedList(int nodeValue) {
         this.head = new Node(nodeValue);
     }
 

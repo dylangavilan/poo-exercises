@@ -1,6 +1,6 @@
 package structure.utils;
 
-import structure.implementations.PriorityQueue;
+import structure.implementations.fixed.StaticPriorityQueue;
 
 import java.util.Random;
 
@@ -10,9 +10,9 @@ public class PriorityQueueUtils {
     }
     // cola 1 2 3 4 5
     // cola 2 3 4 5
-    static public PriorityQueue copy(PriorityQueue queue) {
-        PriorityQueue aux = new PriorityQueue();
-        PriorityQueue aux2 = new PriorityQueue();
+    static public StaticPriorityQueue copy(StaticPriorityQueue queue) {
+        StaticPriorityQueue aux = new StaticPriorityQueue();
+        StaticPriorityQueue aux2 = new StaticPriorityQueue();
 
         while (!queue.isEmpty()) {
             aux.add(queue.getElement(), queue.getPriority());
@@ -26,16 +26,16 @@ public class PriorityQueueUtils {
         return aux;
     }
 
-    static public void cargar_cola(PriorityQueue queue, int cantidad) {
+    static public void cargar_cola(StaticPriorityQueue queue, int cantidad) {
         Random rand = new Random();
         for(int i = 0; i < cantidad; i++){
             queue.add(rand.nextInt(10), rand.nextInt(5));
         };
     }
 
-    static public void print(PriorityQueue queue) {
-        PriorityQueue aux = copy(queue);
-        PriorityQueue aux2 = copy(queue);
+    static public void print(StaticPriorityQueue queue) {
+        StaticPriorityQueue aux = copy(queue);
+        StaticPriorityQueue aux2 = copy(queue);
 
         System.out.println("Values");
         while(!aux.isEmpty()) {

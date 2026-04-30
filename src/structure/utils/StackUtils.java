@@ -1,26 +1,23 @@
 package structure.utils;
 
-import structure.implementations.Stack;
+import structure.definition.StackTDA;
+import structure.implementations.dynamic.DynamicStack;
+import structure.implementations.fixed.StaticStack;
 
 import java.util.Random;
 
 public class StackUtils {
-    public static Stack copy(Stack stack) {
-        Stack aux = new Stack(); // temporal grande
-        int count = 0;
+    public static StackTDA copy(StackTDA stack) {
+        StackTDA aux = getNewStack(stack);
 
-        // Paso 1: vaciar y contar
         while (!stack.isEmpty()) {
             int value = stack.getElement();
             aux.add(value);
             stack.remove();
-            count++;
         }
 
-        // ahora sí creás con tamaño exacto
-        Stack copy = new Stack();
+        StackTDA copy = getNewStack(stack);
 
-        // Paso 2: reconstruir
         while (!aux.isEmpty()) {
             int value = aux.getElement();
             aux.remove();
@@ -32,8 +29,8 @@ public class StackUtils {
         return copy;
     }
 
-    static public void print(Stack stack){
-        Stack copyStack = copy(stack);
+    static public void print(StackTDA stack){
+        StackTDA copyStack = copy(stack);
         while(!copyStack.isEmpty()){
             System.out.print(copyStack.getElement() + " - ");
             copyStack.remove();
@@ -41,11 +38,22 @@ public class StackUtils {
         System.out.println();
     }
 
-    static public void cargar_pila(Stack stack, int cantidad){
+    static public void cargar_pila(StackTDA stack, int cantidad){
         Random rand = new Random();
         for(int i=0; i<cantidad; i++){
-            int randomInt = rand.nextInt(200);
+            int randomInt = rand.nextInt(5);
             stack.add(randomInt);
         }
     }
+
+    static public StackTDA getNewStack(StackTDA stack) {
+        if(stack instanceof StaticStack) {
+            return new StaticStack();
+        } else if(stack instanceof DynamicStack) {
+            return new DynamicStack();
+        } else {
+            throw new IllegalArgumentException("Stack type not supported");
+        }
+    }
+
 }
